@@ -1,5 +1,3 @@
-// Regex completa do grupo (a mesma do teste_regex.py do Integrante 2),.
-// Em JavaScript, "$" sem a flag "m" só casa no fim da string, então "\n" no final é rejeitado.
 const REGEX_SENHA =
   /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%&*])[A-Za-z0-9!@#$%&*]{8,20}$/;
 
@@ -26,7 +24,6 @@ function caracteresProibidos(senha) {
   return [...set].map((c) => (c === " " ? "(espaço)" : c === "\n" ? "(quebra de linha)" : c));
 }
 
-// Permite reaproveitar validar() em testes automáticos (Node).
 if (typeof document === "undefined") {
   module.exports = { REGEX_SENHA, REQUISITOS, validar, caracteresProibidos };
 } else {
